@@ -26,7 +26,7 @@
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 - [Motivation & Problem Solved](#motivation--problem-solved)
 - [Installation & Quickstart](#installation--quickstart)
 - [Key Features](#key-features)
@@ -40,14 +40,14 @@
 
 ---
 
-## 💡 Motivation & Problem Solved
+## Motivation & Problem Solved
 
 * **The Problem**: External mechanical hard drives (such as WD Elements, Seagate Expansion, etc.) employ aggressive internal firmware APM / standby sleep timers (~30–120s of idle time). Whenever Windows File Explorer, a terminal, or any application attempts to access the drive or open a file dialog, the entire operating system interface can freeze for 3–8 seconds while platters spin up from 0 to 5400/7200 RPM. Continual spin-down cycles also accelerate mechanical wear and tear on the spindle motor and head armatures.
 * **The Solution**: **DrivePulse** is a lightweight, zero-dependency native Go tray utility that writes a micro-timestamp heartbeat (`.drivepulse.ping` via unbuffered `O_SYNC` + `fsync`) at configurable intervals (default: 45s), keeping selected external drives responsive 24/7 without preventing OS sleep.
 
 ---
 
-## ⚡ Installation & Quickstart
+## Installation & Quickstart
 
 ### Option 1: Direct Binary Download (Recommended)
 Download the latest standalone binary directly for your platform:
@@ -71,7 +71,7 @@ make run
 
 ---
 
-## 🚀 Key Features
+## Key Features
 
 * **⚡ Zero-Lag Drive Access**: Eliminates 3–8s File Explorer and application freezes by keeping chosen drives in active ready state.
 * **🎛️ Per-Drive Toggle & Selection**: Individually enable or disable keep-alive heartbeats for specific drive letters or mount points.
@@ -83,7 +83,7 @@ make run
 
 ---
 
-## 🏗️ Architecture & Data Flow
+## Architecture & Data Flow
 
 ```mermaid
 flowchart TD
@@ -129,7 +129,7 @@ flowchart TD
 
 ---
 
-## 🖥️ System Tray UI & Visual Indicators
+## System Tray UI & Visual Indicators
 
 ### Context Dropdown Menu Layout
 Clicking the system tray icon opens the native context menu:
@@ -162,7 +162,7 @@ Clicking the system tray icon opens the native context menu:
 
 ---
 
-## 💻 CLI Flags & Runtime Usage
+## CLI Flags & Runtime Usage
 
 When invoking the compiled binary directly from the command line:
 
@@ -195,7 +195,7 @@ Logs older than **7 days** are automatically pruned on startup to maintain a min
 
 ---
 
-## ⚙️ Configuration Schema
+## Configuration Schema
 
 DrivePulse persists settings in JSON format matching `config.example.json`:
 
@@ -220,7 +220,7 @@ DrivePulse persists settings in JSON format matching `config.example.json`:
 
 ---
 
-## 🛠️ Development & Build Workflow
+## Development & Build Workflow
 
 All development, formatting, testing, and compilation workflows are unified in the `Makefile`:
 
@@ -237,7 +237,7 @@ make build       # Cross-compile Windows and Linux binaries with PE icon resourc
 
 ---
 
-## ❓ Troubleshooting & FAQ
+## Troubleshooting & FAQ
 
 <details>
 <summary><b>Does DrivePulse prevent my computer from sleeping or suspending?</b></summary>
@@ -259,7 +259,7 @@ Modern GNOME desktop environments require the `AppIndicator and KStatusNotifierI
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the **GNU General Public License v3.0** — see the [LICENSE](LICENSE) file for details.
 
