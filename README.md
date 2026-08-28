@@ -225,14 +225,14 @@ DrivePulse persists settings in JSON format matching `config.example.json`:
 All development, formatting, testing, and compilation workflows are unified in the `Makefile`:
 
 ```bash
-make help     # Display available targets and descriptions
-make clean    # Remove builds/ directory and compiled binaries
-make setup    # Download and tidy Go dependencies
-make lint     # Run static analysis (go vet & staticcheck)
-make format   # Format code, organize imports, and run static analysis
-make test     # Run unit tests with code coverage
-make run      # Launch application locally directly from source
-make build    # Cross-compile Windows and Linux binaries with PE icon resources
+make help        # Display available targets and descriptions
+make clean       # Remove builds/ directory and compiled binaries
+make setup       # Download and tidy Go dependencies
+make lint-check  # Run static analysis and vet checks without modifying files
+make format      # Format code, organize imports, and run static analysis
+make test        # Run unit tests with code coverage
+make run         # Launch application locally directly from source
+make build       # Cross-compile Windows and Linux binaries with PE icon resources
 ```
 
 ---

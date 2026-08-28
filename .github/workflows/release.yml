@@ -31,7 +31,7 @@ jobs:
           cache: true
 
       - name: Run Linters
-        run: make lint
+        run: make lint-check
 
       - name: Run Tests
         run: make test

@@ -16,18 +16,18 @@ endif
 LDFLAGS_WINDOWS := -H=windowsgui -s -w -X 'main.Version=$(VERSION)' -X 'main.BuildDate=$(BUILD_DATE)'
 LDFLAGS_LINUX := -s -w -X 'main.Version=$(VERSION)' -X 'main.BuildDate=$(BUILD_DATE)'
 
-.PHONY: help clean setup lint format test run build
+.PHONY: help clean setup lint-check format test run build
 
 ## help: Show available targets
 help:
 	@echo $(APP_NAME) Build Targets:
-	@echo   make clean  - Remove $(BUILDS_DIR)/ directory
-	@echo   make setup  - Download and tidy Go dependencies
-	@echo   make lint   - Run static analysis without modifying files
-	@echo   make format - Format code, organize imports, and run deep static analysis
-	@echo   make test   - Run unit tests with code coverage
-	@echo   make run    - Run locally directly from source
-	@echo   make build  - Compile Windows and Linux binaries and patch PE resources
+	@echo   make clean      - Remove $(BUILDS_DIR)/ directory
+	@echo   make setup      - Download and tidy Go dependencies
+	@echo   make lint-check - Run static analysis and vet checks without modifying files
+	@echo   make format     - Format code, organize imports, and run deep static analysis
+	@echo   make test       - Run unit tests with code coverage
+	@echo   make run        - Run locally directly from source
+	@echo   make build      - Compile Windows and Linux binaries and patch PE resources
 
 ## clean: Remove build artifacts
 clean:
@@ -42,8 +42,8 @@ setup:
 	go mod download
 	go mod tidy
 
-## lint: Run static analysis and vet checks
-lint:
+## lint-check: Run static analysis and vet checks without modifying files
+lint-check:
 	go vet ./...
 	go tool staticcheck ./...
 
@@ -51,7 +51,7 @@ lint:
 format:
 	gofmt -s -w .
 	go tool goimports -w .
-	$(MAKE) lint
+	$(MAKE) lint-check
 
 ## test: Run unit tests with code coverage
 test:

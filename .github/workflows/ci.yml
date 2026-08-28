@@ -40,7 +40,7 @@ jobs:
           fi
 
       - name: Run Linters (go vet & staticcheck)
-        run: make lint
+        run: make lint-check
 
   test:
     name: Unit Tests (${{ matrix.os }})
